@@ -55,19 +55,6 @@ def defineGPTMain(question):
 
     return str(text)
 
-
-collection_2_1.add(ids=["id1", "id2", "id3", "id4", "id5", "id6", "id7"],
-                   documents=[
-                       "Shaq",
-                       "Michael Jeffrey Jordan",
-                       "Lebron Raymone James",
-                       "Kevin Hart",
-                       "G.O.A.T.",
-                       "lionel Messi",
-                       "Cristiano Ronaldo",
-                   ])
-print("Lebron is the chosen one!!")
-
 # Create a Flask application instance
 app = Flask(__name__)
 
