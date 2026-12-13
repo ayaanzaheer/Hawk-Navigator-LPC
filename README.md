@@ -1,36 +1,47 @@
-# Hawk Navigator - LPC AI Chatbot
+# Hawk Navigator: AI Chatbot for Las Positas College
 
-An AI-powered chatbot for Las Positas College that answers questions about the school using web-scraped data and GPT.
+Hawk Navigator answers student questions about Las Positas College using the college's own website as its knowledge base. It is live on the LPC website.
 
-## Tech Stack
+## The problem
 
-- **Firecrawl** — Web scraping the LPC website
-- **ChromaDB** — Vector database for storing and querying content
-- **Replicate (GPT)** — AI responses
-- **Flask** — Web server
+College information is spread across hundreds of pages. Students struggle to find answers about deadlines, programs, and services.
 
-## Setup
+## How it works
 
-1. Clone the repo
-2. Install dependencies:
+1. **Crawl:** Firecrawl scrapes the college website and saves each page as markdown
+2. **Index:** page content is stored in a ChromaDB vector database
+3. **Retrieve:** each question pulls the most relevant pages by semantic search
+4. **Generate:** the question and retrieved pages are sent to GPT-5 through the Replicate API to write a context aware answer
+5. **Serve:** a Flask app serves the chat interface and the `/api` endpoint
+
+## Tech stack
+
+Python, Flask, ChromaDB, Firecrawl, Replicate (GPT-5)
+
+## Run locally
+
 ```
-   pip install -r requirements.txt
-```
-3. Set environment variables:
-```
-   FIRECRAWL_API_KEY=your_key_here
-   REPLICATE_API_TOKEN=your_key_here
-   CHROMADB_API_KEY=your_key_here
-```
-4. Run the app:
-```
-   python main.py
+git clone https://github.com/ayaanzaheer/Hawk-Navigator-LPC.git
+cd Hawk-Navigator-LPC
+uv sync
 ```
 
-## Usage
+Set these environment variables:
 
-Visit `https://www.laspositascollege.edu/` and ask questions about Las Positas College.
+```
+FIRECRAWL_API_KEY=your_key_here
+CHROMADB_API_KEY=your_key_here
+REPLICATE_API_TOKEN=your_key_here
+```
 
-## Author
+Then run:
 
-Created by the Las Positas College Data Science Club
+```
+uv run python main.py
+```
+
+The app runs at `http://localhost:8080`.
+
+## Team
+
+Built by an 8 person team in the Las Positas College Data Science Club.
