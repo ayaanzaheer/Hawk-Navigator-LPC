@@ -1,6 +1,6 @@
-# Hawk Navigator: AI Chatbot for Las Positas College
+# Hawks Navigator: AI Chatbot for Las Positas College
 
-Hawk Navigator answers student questions about Las Positas College using the college's own website as its knowledge base. It is live on the LPC website.
+Hawks Navigator answers student questions about Las Positas College using the college's own website as its knowledge base. It is live on the LPC website.
 
 ## The problem
 
