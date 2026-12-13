@@ -42,6 +42,12 @@ uv run python main.py
 
 The app runs at `http://localhost:8080`.
 
+## My role
+
+- Main contributor of ideas, shaping what the chatbot does and how it works
+- Wrote code for the app as one of the core developers
+- Taught club members Python and onboarded them onto the codebase so they could contribute
+
 ## Team
 
 Built by an 8 person team in the Las Positas College Data Science Club.
