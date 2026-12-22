@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector_search-6E56CF) ![RAG](https://img.shields.io/badge/RAG-retrieval_augmented_generation-2E8B57) ![OpenAI](https://img.shields.io/badge/GPT--5-412991?logo=openai&logoColor=white) ![Firecrawl](https://img.shields.io/badge/Firecrawl-web_scraping-F97316)
 
-Students ask questions in plain English ("How do I apply for financial aid?") and get a short answer built from the college's own website, with numbered citations linking to the pages it came from. It is live on the Las Positas College website.
+Students ask questions in plain English ("How do I apply for financial aid?") and get a short answer built from the college's own website, with numbered citations linking to the pages it came from. This repo is an early version of the chatbot that is now live on the Las Positas College website.
 
 ## How it works
 
