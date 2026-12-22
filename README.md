@@ -1,5 +1,7 @@
 # Hawk Navigator: AI Chatbot for Las Positas College
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector_search-6E56CF) ![RAG](https://img.shields.io/badge/RAG-retrieval_augmented_generation-2E8B57) ![OpenAI](https://img.shields.io/badge/GPT--5-412991?logo=openai&logoColor=white) ![Firecrawl](https://img.shields.io/badge/Firecrawl-web_scraping-F97316)
+
 Hawk Navigator answers student questions about Las Positas College using the college's own website as its knowledge base. It is live on the LPC website.
 
 ## The problem
