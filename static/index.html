@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Search Component</title>
+  <title>Hawk Navigator</title>
 
   <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -107,12 +107,12 @@
 
         try {
           // call to Flask route
-          const resp = await fetch(`/api?query=${encodeURIComponent(trimmed)}`);
+          const resp = await fetch(`/api/answer?query=${encodeURIComponent(trimmed)}`);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const text = await resp.text();
+          const data = await resp.json();
 
-          // Wrap backend string 
-          setResults({ answer: text, links: [] });
+          // answer text plus the college pages it was based on
+          setResults({ answer: data.answer, links: data.sources || [] });
         } catch (e) {
           setError(e.message || "Request failed");
         } finally {
@@ -126,13 +126,13 @@
 
       return (
         <div className="app">
-          <h1 className="page-title">Search Component</h1>
-          <p className="page-subtitle">A search bar</p>
+          <h1 className="page-title">Hawk Navigator</h1>
+          <p className="page-subtitle">Ask a question about Las Positas College. Answers come from the college website, with sources.</p>
 
           <div className="search-container">
             <input
               className="search-input"
-              placeholder="search something"
+              placeholder="e.g. How do I apply for financial aid?"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -179,12 +179,12 @@
                 <div className="answer-card">
                   <p className="answer-text">{results.answer}</p>
                 </div>
-                {/* results.links left in place for future use */}
-                {results.links.map((item) => (
-                  <div className="result-item" key={item.url}>
-                    <div className="result-title">{item.title}</div>
+                {results.links.length > 0 && <div className="answer-label">Sources</div>}
+                {results.links.map((item, i) => (
+                  <a className="result-item" key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                    <div className="result-title">[{i + 1}] {item.title}</div>
                     <div className="result-link">{item.url}</div>
-                  </div>
+                  </a>
                 ))}
               </>
             )}

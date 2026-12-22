@@ -1,88 +1,37 @@
-import chromadb
-import csv
-from firecrawl import Firecrawl
-import replicate
-import os
-from flask import Flask, request, send_from_directory
+"""Flask app: serves the chat page and answers questions with retrieval augmented generation."""
 import pathlib
 
-firecrawl = Firecrawl(api_key=os.environ.get("FIRECRAWL_API_KEY"))
+from flask import Flask, jsonify, request, send_from_directory
 
-docs = firecrawl.crawl(url="https://www.laspositascollege.edu/",
-                       limit=200,
-                       max_discovery_depth=2,
-                       scrape_options={"formats": ["markdown"]})
-
-print(docs)
-with open('output.csv', 'w', newline='', encoding='utf-8') as csvfile:
-    writer = csv.writer(csvfile)
-    writer.writerow(["URL", "Content", "Markdown"])
-
-    for doc in docs.data:
-        writer.writerow([
-            getattr(doc.metadata, 'sourceURL', '')
-            if hasattr(doc, 'metadata') else '',
-            getattr(doc.metadata, 'title', '') if hasattr(doc, 'metadata') else
-            '', doc.markdown if hasattr(doc, 'markdown') else ''
-        ])
-
-client = chromadb.CloudClient(api_key=os.environ.get("CHROMADB_API_KEY"),
-                              tenant='36bcfb8c-b4cc-4a7d-ac21-07216e071735',
-                              database='info')
-
-collection_2_1 = client.get_collection(name="lebron67goatmaster")
-
-
-def defineGPTMain(question):
-    results = collection_2_1.query(
-        query_texts=[question],
-        n_results=2,
-        include=['documents', 'metadatas', 'distances'])
-    print(results)
-
-    text = ""
-    for event in replicate.stream(
-            "openai/gpt-5",
-            input={
-                "prompt": question + str(results),
-                "messages": [],
-                "verbosity": "medium",
-                "image_input": [],
-                "reasoning_effort": "minimal"
-            },
-    ):
-        text += str(event)
-
-    return str(text)
-
-# Create a Flask application instance
-app = Flask(__name__)
+from rag import answer, get_collection
 
 ROOT = pathlib.Path(__file__).parent.resolve()
+app = Flask(__name__)
+collection = get_collection()   # connect once at startup, not on every question
 
 
-@app.route('/')
+@app.route("/")
 def serve_ui():
-    return send_from_directory(ROOT / 'static', 'index.html')
+    return send_from_directory(ROOT / "static", "index.html")
 
 
-# handles search queries
-@app.route('/api', methods=['GET'])
-def hello_world():
-    query = request.args.get('query', '').strip()
+@app.route("/api/answer")
+def api_answer():
+    # JSON: {"answer": "...", "sources": [{"title": "...", "url": "..."}]}
+    query = request.args.get("query", "").strip()
     if not query:
-        return "No query provided.", 200
-    return defineGPTMain(query)
+        return jsonify({"error": "No query provided."}), 400
+    return jsonify(answer(collection, query))
 
 
-# Define a route for the root URL ("/")
-@app.route('/test')
-def hop():
-    query = request.args.get('query', 'default_query')
+@app.route("/api")
+def api_text():
+    # plain text version, kept for older clients
+    query = request.args.get("query", "").strip()
+    if not query:
+        return "No query provided.", 400
+    return answer(collection, query)["answer"]
 
-    return defineGPTMain(query)
 
-
-# Run the Flask development server if the script is executed directly
-if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=8080)
+if __name__ == "__main__":
+    app.run(debug=False, host="0.0.0.0", port=8080)

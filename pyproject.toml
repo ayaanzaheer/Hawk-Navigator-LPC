@@ -1,8 +1,7 @@
 [project]
-name = "python-template"
+name = "hawk-navigator"
 version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
+description = "RAG chatbot that answers student questions from the Las Positas College website"
 requires-python = ">=3.11"
 dependencies = [
     "chromadb>=1.1.1",
