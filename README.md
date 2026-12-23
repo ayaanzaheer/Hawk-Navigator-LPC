@@ -15,19 +15,6 @@ main.py     question → top 4 chunks by semantic search → GPT-5 prompt that m
 * **Separate ingestion:** the site is crawled and indexed once by `ingest.py`, not every time the app starts
 * **Evaluation:** `eval/run_eval.py` checks 20 common student questions and reports how often the right page is in the retrieved results (retrieval hit rate)
 
-## Run it
-
-```bash
-uv sync
-export FIRECRAWL_API_KEY=...  REPLICATE_API_TOKEN=...
-export CHROMADB_API_KEY=...  CHROMA_TENANT=...    # leave these out to use a local database instead
-uv run python ingest.py        # crawl and index the site
-uv run python main.py          # app at http://localhost:8080
-uv run python eval/run_eval.py # retrieval hit rate on the test questions
-```
-
-`CHROMA_COLLECTION` sets the collection name (default `lpc_pages`).
-
 ## My role
 
 * Main contributor of ideas, shaping what the chatbot does and how it works
@@ -35,3 +22,5 @@ uv run python eval/run_eval.py # retrieval hit rate on the test questions
 * Taught club members Python and onboarded them onto the codebase so they could contribute
 
 Built by an 8 person team in the Las Positas College Data Science Club.
+
+To run it yourself, see the [setup guide](docs/setup.md).
